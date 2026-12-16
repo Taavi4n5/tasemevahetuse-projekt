@@ -1,0 +1,12 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: pricing-service
+  r2dbc:
+    url: r2dbc:h2:file:///./data/pricing
+    username: sa
+  sql:
+    init:
+      mode: always
