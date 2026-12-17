@@ -1,0 +1,10 @@
+package com.example.core.dto;
+
+public enum ErrorCode {
+    INVALID_REQUEST,
+    INVALID_PRODUCT_ID,
+    INVALID_QUANTITY,
+    PRODUCT_NOT_FOUND,
+    PRICING_SERVICE_UNAVAILABLE,
+    PRICING_SERVICE_TIMEOUT
+}
