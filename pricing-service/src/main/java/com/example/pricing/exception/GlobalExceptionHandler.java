@@ -10,8 +10,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.support.WebExchangeBindException;
 import org.springframework.web.server.ServerWebInputException;
 
-import java.util.UUID;
-
 @RestControllerAdvice
 public class GlobalExceptionHandler {
     @ExceptionHandler(ProductNotFoundException.class)
@@ -36,7 +34,6 @@ public class GlobalExceptionHandler {
     }
 
     private String correlationId(ServerHttpRequest request) {
-        String id = request.getHeaders().getFirst(HttpHeaders.CORRELATION_ID);
-        return id != null && id.matches("[a-zA-Z0-9_-]{1,64}") ? id : UUID.randomUUID().toString();
+        return request.getHeaders().getFirst(HttpHeaders.CORRELATION_ID);
     }
 }
