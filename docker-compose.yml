@@ -1,0 +1,19 @@
+services:
+  pricing-service:
+    build: ./pricing-service
+    ports:
+      - "8082:8082"
+    volumes:
+      - pricing-data:/app/data
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8081:8081"
+    environment:
+      PRICING_BASE_URL: http://pricing-service:8082
+    depends_on:
+      - pricing-service
+
+volumes:
+  pricing-data:
